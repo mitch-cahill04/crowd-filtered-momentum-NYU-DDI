@@ -71,3 +71,33 @@ Reported: return, Sharpe, FF6 alpha (t), worst month, max drawdown, net of 25 bp
 - Amendment (2026-12-06 18:15, after seeing only post counts per month, no ticker counts or returns): to make the
   download feasible (~90k posts/hour with post bodies), mentions are counted from post TITLES only, for every month.
 - Amendment withdrawn (2026-12-06 18:16): the download continues with titles AND post bodies, as originally planned.
+
+## Add-on: direct hedge-fund crowding from 13F filings (written 2026-12-10, before any 13F returns were computed)
+Data: SEC Form 13F data sets (filings Jul 2013 – Nov 2024; holdings quarters 2013Q2 – 2024Q3). Original 13F-HR only,
+first filing per manager-quarter, shares only (no options/principal). CUSIP -> ticker via OpenFIGI; ticker -> CRSP permno,
+accepted only if the 13F price (value / shares) is within 20% of CRSP |price| at quarter end (catches wrong matches and renames).
+- Hedge-fund proxy (no official label exists): manager holds 20–300 stocks, name is not a bank / insurer / pension /
+  index or mutual-fund giant / wealth adviser, and its trailing 4-quarter portfolio turnover is above the median of such managers.
+- Timing: holdings at quarter end Q are public ~45 days later, so they are used for returns starting 3 months after Q
+  (March holdings -> June, July, August returns). No look-ahead.
+- Measures (stock-quarter):
+  PRIMARY  HF_OWN  = shares held by hedge-fund-proxy managers / shares outstanding.
+  Secondary N_HF   = number of hedge-fund-proxy holders;  dN_HF = change in N_HF vs previous quarter (funds piling in);
+            INST_OWN = all 13F institutions' share of shares outstanding.
+- Tests (same machinery as main; sample = return months Sep 2013 – Dec 2024, panel B residual momentum, NYSE groups):
+  1. Validation of our old score: rank correlation of CROWD_monthly with HF_OWN among winners; average HF_OWN in each
+     third of the old score. (Is the old score real crowding?)
+  2. Quiet vs crowded thirds of HF_OWN within winners and within middle stocks, VW and EW; crowded − quiet, FF6 alpha.
+  3. Distress: volatility, worst month, max drawdown of crowded vs quiet winners.
+  4. Event months. Existing list inside the window (2020-03, 2020-11, 2021-01, 2021-03, 2024-07) plus hedge-fund crowding
+     episodes from news (added now, before results): 2014-03, 2014-04 (momentum / crowded tech-biotech unwind, Tiger cubs hit),
+     2016-01, 2016-02 (worst hedge-fund start since 2008, tech/healthcare funds), 2022-01, 2022-05 (growth-fund rout, Tiger Global).
+  5. Filter: drop the 30% highest-HF_OWN winners; compare with plain momentum (return, Sharpe, FF6 alpha).
+- Coverage check reported: share of CRSP market cap and of winners matched each quarter. Unmatched stocks are dropped
+  from the HF tests (not set to zero).
+- Amendment (2026-12-10 13:20, before any 2021–2024 ticker counts or returns were seen): the archive is too slow to download
+  every day of Feb 2021 – Dec 2024 before the deadline. From Feb 2021 the download takes the same days from every month
+  (pass 1 = day 1 of each month, pass 2 = day 15, then 8, 22, ...), stopped when time runs out. For these sampled months the
+  rules are applied to the sampled days as they are (hyped = 3+ posts by 2+ authors in the sampled days; not hyped = 0 posts
+  in the sampled days), so "hyped" there means heavily discussed. Results reported for Feb 2019 – Jan 2021 (complete months),
+  Feb 2021 – Dec 2024 (sampled) and the full period, each with the 200-reshuffle placebo.

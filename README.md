@@ -9,10 +9,12 @@ And does our crowding measure actually capture crowding?
 ## Files
 - `Hype_vs_Momentum_Final.ipynb` — final analysis. Runs as-is in Google Colab; loads all data from the course GitHub (~2 minutes).
 - `Crowd_Filtered_Momentum.ipynb` — pitch 2 analysis (1980–2000).
-- `WSB_Download_Colab.ipynb` + `wsb_mentions_monthly.csv` — WallStreetBets download and monthly ticker-mention counts.
+- `WSB_Download_Colab_v5.ipynb` + `wsb_mentions_monthly.csv` — WallStreetBets download (resumable, day by day) and monthly ticker-mention counts.
+- `F13_Download_Colab.ipynb` + `crowd13f.csv.gz` — SEC 13F hedge-fund holdings download and stock-quarter crowding counts (2013–2024).
+- `slides/` — final presentation (`Hype_vs_Momentum_Full.pptx`, PDF copy; speaker notes hold the script).
+- `code/` — Python scripts behind every number (`build_data.py` → `run_tests.py`, `run_extra.py`, `f13_analysis.py`, `wsb_full.py`); `code/slides/` builds the deck.
+- `figures/` — charts used in the slides.
 - `PLAN.md` — tests, measures and event months written down before running the final analysis.
-- `code/` — Python scripts behind the results (`build_data.py` → `run_tests.py`, `run_extra.py`, `wsb_analysis.py`), raw outputs in `results_raw.txt` / `wsb_results.txt`; `code/slides/` builds the deck with pptxgenjs.
-- `wsb_mentions_monthly.csv` sits next to the notebook, which reads it from the same folder (in Colab, upload it first).
 
 ## What we did
 - **Strategy:** residual momentum (Blitz, Huij and Martens 2011), NYSE breakpoints, value-weighted, top minus bottom decile, monthly.
@@ -33,8 +35,13 @@ And does our crowding measure actually capture crowding?
 6. Two fixes didn't help either: holding crowded winners at half weight (instead of dropping them) still trailed plain momentum,
    and crash protection (scaling down when momentum is volatile) cut the April 2009 loss from −17% to −5% but lowered the Sharpe ratio.
 
-7. WallStreetBets (preliminary, Feb 2019–Jan 2021, ~380,000 posts): Reddit-hyped winners also did better (60% vs 15% a year),
-   but with only 21 months it is not statistically reliable, and Tesla is about half of it.
+7. WallStreetBets, 2019–2024 (1.2M posts: every post to Jan 2021, 5 days a month after): hyped winners did better before
+   GameStop (57% vs 17% a year, reshuffles match it 16% of the time), no different after (equal-weighted worse, not reliable),
+   and always swung ~1.6× as much.
 
-**Verdict:** our score captures small, volatile, lottery-like stocks, not hedge-fund crowding. Measuring real crowding would need
-13F hedge-fund holdings, short interest and daily data.
+8. Direct hedge-fund crowding from SEC 13F filings (2013–2024): our old score is nearly unrelated to it (rank correlation 0.07).
+   Hedge-fund-crowded winners show no average penalty (+1% a year, t ≈ 0.2) but lost in 9 of 11 crisis months
+   (about −4% on average) and had deeper drawdowns (−30% vs −23%).
+
+**Verdict:** our score captures small, volatile, lottery-like stocks, not hedge-fund crowding. Real hedge-fund crowding is a
+different, timing risk: calm most of the time, hit when funds are forced to sell.
