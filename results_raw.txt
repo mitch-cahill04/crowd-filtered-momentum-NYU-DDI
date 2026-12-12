@@ -1,0 +1,109 @@
+============================== Q1 MAIN TEST (Low − High crowding, winners vs middle)
+                                Win Low  Win High  Mid Low  Mid High  Win L-H      t  FF6 a  FF6 t  Mid L-H  t(mid)    Gap  t(gap)  Months
+A 1980–2000, full score           0.203     0.297    0.173     0.143   -0.095 -1.549 -0.160 -3.668    0.030   0.711 -0.125  -3.006   251.0
+A 1980–2000, monthly score        0.202     0.257    0.173     0.110   -0.055 -0.841 -0.132 -2.472    0.063   1.626 -0.118  -2.569   242.0
+B 2002–2024, monthly score        0.118     0.184    0.101     0.134   -0.066 -1.403 -0.025 -0.562   -0.032  -0.928 -0.034  -0.775   276.0
+C 2002–2016, char score           0.082     0.105    0.071     0.112   -0.023 -0.510  0.012  0.295   -0.041  -1.283  0.019   0.519   180.0
+A 1980–2000, # strategies long    0.177     0.301    0.145     0.190   -0.123 -3.611 -0.130 -3.728   -0.045  -1.952 -0.079  -2.223   251.0
+C 2002–2016, # strategies long    0.082     0.070    0.078     0.088    0.011  0.368  0.010  0.324   -0.010  -0.623  0.022   0.648   180.0
+corr(full, monthly score) in A: 0.75 | winners only: 0.77
+corr(N_LONG, crowd) winners A: 0.24 | C: 0.06
+============================== Q1b B by sub-period
+2002 2008 {'Return': -0.051, 't': -0.651, 'FF6 alpha': -0.039, 'FF6 t': -0.547}
+2009 2015 {'Return': -0.105, 't': -1.728, 'FF6 alpha': -0.043, 'FF6 t': -0.824}
+2016 2024 {'Return': -0.048, 't': -0.515, 'FF6 alpha': 0.005, 'FF6 t': 0.059}
+============================== Q2 STRATEGY plain vs filtered
+                         Return  Sharpe  FF6 alpha  FF6 t  Turnover    Net  Months
+A full: Plain             0.087   0.641     -0.031 -1.148     0.713  0.044   251.0
+A full: Filtered          0.077   0.568     -0.045 -1.680     0.753  0.032   251.0
+B monthly: Plain         -0.004  -0.035     -0.016 -0.667     0.913 -0.059   276.0
+B monthly: Filtered      -0.009  -0.072     -0.019 -0.810     0.939 -0.065   276.0
+C char: Plain            -0.011  -0.090     -0.007 -0.278     0.950 -0.068   180.0
+C char: Filtered         -0.013  -0.104     -0.007 -0.251     0.984 -0.072   180.0
+A #strategies: Plain      0.087   0.641     -0.031 -1.148     0.713  0.044   251.0
+A #strategies: Filtered   0.073   0.540     -0.044 -1.668     0.758  0.027   251.0
+C #strategies: Plain     -0.011  -0.090     -0.007 -0.278     0.950 -0.068   180.0
+C #strategies: Filtered  -0.012  -0.092     -0.011 -0.387     0.990 -0.071   180.0
+============================== Q3 EVENTS: High − Low crowded winners (positive = crowded did better)
+                                Normal months %/mo  Event months %/mo  Difference  t(diff)  Event months  Events negative
+A 1980–2000, full score                       0.86              -5.54       -6.41    -1.37           3.0              2.0
+A 1980–2000, monthly score                    0.51              -3.63       -4.14    -0.83           3.0              2.0
+B 2002–2024, monthly score                    0.42               4.42        4.00     1.81           9.0              4.0
+C 2002–2016, char score                       0.05               6.17        6.12     2.47           4.0              1.0
+A 1980–2000, # strategies long                1.04               0.03       -1.01    -0.38           3.0              2.0
+C 2002–2016, # strategies long               -0.08              -0.88       -0.80    -0.46           4.0              2.0
+            A 1980–2000, full score  A 1980–2000, monthly score  B 2002–2024, monthly score  C 2002–2016, char score  A 1980–2000, # strategies long  C 2002–2016, # strategies long
+date                                                                                                                                                                                
+1998-08-31                    -12.1                        -7.0                         NaN                      NaN                            -8.3                             NaN
+1998-09-30                     11.5                         5.1                         NaN                      NaN                            11.4                             NaN
+2000-04-30                    -16.0                        -9.0                         NaN                      NaN                            -3.0                             NaN
+2007-08-31                      NaN                         NaN                        -0.4                     -0.3                             NaN                             1.3
+2009-03-31                      NaN                         NaN                         4.2                      8.2                             NaN                            -2.2
+2009-04-30                      NaN                         NaN                        20.5                     11.0                             NaN                             2.8
+2009-05-31                      NaN                         NaN                        17.5                      5.8                             NaN                            -5.4
+2020-03-31                      NaN                         NaN                       -16.5                      NaN                             NaN                             NaN
+2020-11-30                      NaN                         NaN                        -3.9                      NaN                             NaN                             NaN
+2021-01-31                      NaN                         NaN                        16.9                      NaN                             NaN                             NaN
+2021-03-31                      NaN                         NaN                         1.5                      NaN                             NaN                             NaN
+2024-07-31                      NaN                         NaN                        -0.0                      NaN                             NaN                             NaN
+{'Normal months %/mo': 0.72, 'Event months %/mo': 1.21, 'Difference': 0.49, 't(diff)': 0.21, 'Event months': 3.0, 'Events negative': 1.0}
+{Timestamp('1998-08-31 00:00:00'): 2.4000000953674316, Timestamp('1998-09-30 00:00:00'): -8.0, Timestamp('2000-04-30 00:00:00'): 9.300000190734863}
+{'Normal months %/mo': 0.06, 'Event months %/mo': -2.84, 'Difference': -2.89, 't(diff)': -2.31, 'Event months': 9.0, 'Events negative': 7.0}
+{Timestamp('2007-08-31 00:00:00'): -1.4, Timestamp('2009-03-31 00:00:00'): -7.2, Timestamp('2009-04-30 00:00:00'): -17.0, Timestamp('2009-05-31 00:00:00'): -7.8, Timestamp('2020-03-31 00:00:00'): -4.6, Timestamp('2020-11-30 00:00:00'): 8.9, Timestamp('2021-01-31 00:00:00'): 7.7, Timestamp('2021-03-31 00:00:00'): -0.3, Timestamp('2024-07-31 00:00:00'): -3.8}
+============================== Q4 DISTRESS: crowded vs quiet winners (VW long-only legs, excess of nothing)
+                                       Mean %/mo  Vol %/mo  Skew  Worst month %  Max drawdown %  Worst-10 that are events
+A 1980–2000, full score | High              2.48      9.73  0.52         -35.31          -46.63                       2.0
+A 1980–2000, full score | Low               1.69      4.87 -0.42         -22.04          -26.91                       1.0
+A 1980–2000, monthly score | High           2.14     10.09  1.67         -34.60          -56.22                       2.0
+A 1980–2000, monthly score | Low            1.68      4.90 -0.35         -24.02          -29.42                       1.0
+B 2002–2024, monthly score | High           1.53      8.80  1.10         -27.94          -60.28                       1.0
+B 2002–2024, monthly score | Low            0.98      4.63  0.23         -14.08          -35.93                       1.0
+C 2002–2016, char score | High              0.87      6.35 -0.64         -22.18          -63.35                       0.0
+C 2002–2016, char score | Low               0.68      3.84  0.04         -10.55          -32.90                       0.0
+A 1980–2000, # strategies long | High       2.50      6.62 -0.30         -27.84          -36.61                       1.0
+A 1980–2000, # strategies long | Low        1.48      4.95 -0.66         -24.33          -30.37                       1.0
+C 2002–2016, # strategies long | High       0.59      4.36 -0.46         -14.48          -33.87                       0.0
+C 2002–2016, # strategies long | Low        0.68      4.75 -0.26         -13.70          -46.42                       0.0
+============================== Q5 HOLDING HORIZON (winners, months after formation)
+A full
+                      1     2     3      4      5      6          7          8      9      10         11         12
+Low cum %           1.75  3.49  5.31   6.94   8.76  10.41  12.220000  13.820000  15.27  16.68  18.030001  19.290001
+High cum %          2.58  5.28  7.95  10.10  12.13  14.30  16.299999  18.129999  19.76  21.00  21.920000  23.129999
+High − Low month %  0.83  0.97  0.85   0.52   0.21   0.52   0.190000   0.220000   0.19  -0.18  -0.430000  -0.060000
+B monthly
+                      1     2     3     4     5     6     7     8      9      10     11     12
+Low cum %           0.92  1.88  2.89  3.67  4.45  5.36  6.20  7.32   8.26   9.36  10.34  11.32
+High cum %          1.41  2.70  4.09  5.66  6.66  7.25  8.22  9.23  10.24  11.41  12.66  13.52
+High − Low month %  0.49  0.33  0.38  0.78  0.22 -0.32  0.14 -0.10   0.06   0.07   0.27  -0.12
+============================== Q6 CROWDED SHORTS: losers by # strategies short (High − Low; positive = crowded shorts rallied)
+A 1980–2000 {'Return': -0.126, 't': -3.462, 'FF6 alpha': -0.098, 'FF6 t': -3.081}
+{'Normal months %/mo': -0.98, 'Event months %/mo': -7.18, 'Difference': -6.2, 't(diff)': -2.24, 'Event months': 3.0, 'Events negative': 3.0} {Timestamp('1998-08-31 00:00:00'): -9.0, Timestamp('1998-09-30 00:00:00'): -0.20000000298023224, Timestamp('2000-04-30 00:00:00'): -12.300000190734863}
+C 2002–2016 {'Return': -0.018, 't': -0.43, 'FF6 alpha': 0.014, 'FF6 t': 0.34}
+{'Normal months %/mo': -0.2, 'Event months %/mo': 2.02, 'Difference': 2.22, 't(diff)': 0.96, 'Event months': 4.0, 'Events negative': 2.0} {Timestamp('2007-08-31 00:00:00'): 3.1, Timestamp('2009-03-31 00:00:00'): -6.6, Timestamp('2009-04-30 00:00:00'): -2.0, Timestamp('2009-05-31 00:00:00'): 13.6}
+============================== Q7 EQUAL-WEIGHTED CHECK (main test + events)
+              Win Low  Win High  Mid Low  Mid High  Win L-H      t  FF6 a  FF6 t  Mid L-H  t(mid)    Gap  t(gap)  Months
+A full EW       0.212     0.260    0.182     0.120   -0.048 -1.060 -0.087 -3.618    0.062   1.569 -0.110  -4.314   251.0
+B monthly EW    0.122     0.193    0.134     0.124   -0.070 -2.035 -0.076 -2.395    0.010   0.353 -0.080  -3.484   276.0
+C char EW       0.100     0.129    0.106     0.123   -0.029 -0.768 -0.008 -0.249   -0.017  -0.683 -0.012  -0.401   180.0
+A #strat EW     0.196     0.298    0.128     0.229   -0.102 -4.502 -0.134 -6.231   -0.101  -4.856 -0.001  -0.063   251.0
+C #strat EW     0.089     0.104    0.104     0.130   -0.014 -0.646 -0.016 -0.669   -0.026  -2.239  0.011   0.501   180.0
+              Normal months %/mo  Event months %/mo  Difference  t(diff)  Event months  Events negative
+A full EW                   0.52              -9.52      -10.04    -2.91           3.0              2.0
+B monthly EW                0.30               9.11        8.81     5.73           9.0              3.0
+C char EW                   0.14               4.71        4.57     2.16           4.0              1.0
+A #strat EW                 0.91              -3.78       -4.69    -2.73           3.0              2.0
+C #strat EW                 0.16              -1.63       -1.79    -1.43           4.0              3.0
+            A full EW  B monthly EW  C char EW  A #strat EW  C #strat EW
+date                                                                    
+1998-08-31 -10.400000           NaN        NaN         -4.3          NaN
+1998-09-30   5.600000           NaN        NaN          0.2          NaN
+2000-04-30 -23.700001           NaN        NaN         -7.3          NaN
+2007-08-31        NaN          -3.1        3.9          NaN         -3.8
+2009-03-31        NaN           9.0        8.1          NaN         -0.9
+2009-04-30        NaN          18.3        7.9          NaN         -2.2
+2009-05-31        NaN          16.0       -1.1          NaN          0.3
+2020-03-31        NaN          -7.1        NaN          NaN          NaN
+2020-11-30        NaN          16.6        NaN          NaN          NaN
+2021-01-31        NaN          37.3        NaN          NaN          NaN
+2021-03-31        NaN          -5.5        NaN          NaN          NaN
+2024-07-31        NaN           0.5        NaN          NaN          NaN
